@@ -10,11 +10,15 @@
   - 第二層「已低過贏馬評分＋上仗接近」：今場 < 贏馬評分，上仗入前5或輸<5馬位
   - 補充層「剛跌穿入位評分＋上仗接近」：上仗評分 > 入位評分 ≥ 今場評分，上仗接近
 - `rating_backtest.py` — 回測上面訊號（預設2026年12月七個賽日）
+- `export_past_performance.py` — 匯出全日出賽馬往績做 CSV，俾其他 AI agent／程式分析：
+  輸出 `past_performance.csv`（逐仗一行）、`runners.csv`（今場名單）同
+  `README_data.md`（欄位說明同限制）。範本見 `sample/`。
 
 ## 點跑
 ```bash
 python3 winning_rating_scan.py 2026/12/26 ST 11   # 日期 場地(ST/HV) 場數
 python3 rating_backtest.py
+python3 export_past_performance.py 2026/12/26 ST 11   # 匯出往績 CSV
 ```
 只用 Python 標準函式庫，唔使裝套件，Colab 都行到。
 
