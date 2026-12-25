@@ -98,7 +98,7 @@ def main():
     with ThreadPoolExecutor(8) as ex:
         runners = list(ex.map(history, runners))
     runners.sort(key=lambda r: (r['race'], r['reserve'], r['no']))
-    with open(os.path.join(outdir, 'runners.csv'), 'w', newline='', encoding='utf-8') as f:
+    with open(os.path.join(outdir, 'runners.csv'), 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f)
         w.writerow(['race', 'no', 'horse_id', 'horse_name', 'brand_no', 'rating', 'reserve'])
         for r in runners:
@@ -106,7 +106,7 @@ def main():
                         r['rating'], r['reserve']])
     nrows = 0
     with open(os.path.join(outdir, 'past_performance.csv'), 'w', newline='',
-              encoding='utf-8') as f:
+              encoding='utf-8-sig') as f:
         w = csv.writer(f)
         w.writerow(PP_HEADER)
         for r in runners:
